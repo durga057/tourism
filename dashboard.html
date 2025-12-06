@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sanchari</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="fas fa-map-location-dot"></i> Sanchari</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" data-section="map">
+                    <i class="fas fa-map"></i>
+                    <span>Map & Explore</span>
+                </a>
+                <a href="#" class="nav-item" data-section="hotels">
+                    <i class="fas fa-hotel"></i>
+                    <span>Hotels & Stays</span>
+                </a>
+                <a href="#" class="nav-item" data-section="attractions">
+                    <i class="fas fa-star"></i>
+                    <span>Tourist Spots</span>
+                </a>
+                <a href="#" class="nav-item" data-section="bookings">
+                    <i class="fas fa-ticket"></i>
+                    <span>My Bookings</span>
+                </a>
+                <!-- Profile moved to sidebar footer for easier access -->
+                <a href="#" class="nav-item" data-section="budget">
+                    <i class="fas fa-wallet"></i>
+                    <span>Budget Tracker</span>
+                </a>
+                <a href="#" class="nav-item" data-section="planner">
+                    <i class="fas fa-map-pin"></i>
+                    <span>Trip Planner</span>
+                </a>
+                <a href="#" class="nav-item" data-section="safety">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Safety Alerts</span>
+                </a>
+                <a href="#" class="nav-item" data-section="translator">
+                    <i class="fas fa-language"></i>
+                    <span>Translator</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item nav-profile" data-section="profile">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Profile</span>
+                </a>
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search destinations, hotels, attractions...">
+                </div>
+                <div class="top-icons">
+                    <button class="icon-btn notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">2</span>
+                    </button>
+                    <button class="icon-btn chatbot-toggle" id="chatbotToggle">
+                        <i class="fas fa-robot"></i>
+                    </button>
+                    <div class="user-menu">
+                        <img src="https://via.placeholder.com/40" alt="User">
+                        <span id="userName">User Name</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content-area">
+
+                <!-- Home Section -->
+                <section id="homeSection" class="content-section active">
+                    <div class="welcome-header">
+                        <h2>Welcome to Sanchari, <span id="welcomeName">Traveler</span>! 👋</h2>
+                        <p class="subtitle">Your personalized dashboard for smart tourism. Access all features, plan your trip, and explore with ease.</p>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="stat-card" title="Total destinations you've explored">
+                            <div class="stat-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Destinations Explored</h3>
+                                <p class="stat-number" id="destinationsCount">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" title="Hotels you've stayed at">
+                            <div class="stat-icon">
+                                <i class="fas fa-hotel"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Hotels Stayed</h3>
+                                <p class="stat-number" id="hotelsStayedCount">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" title="Attractions you've visited">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Attractions Visited</h3>
+                                <p class="stat-number" id="attractionsVisitedCount">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card" title="Total bookings">
+                            <div class="stat-icon">
+                                <i class="fas fa-ticket"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Total Bookings</h3>
+                                <p class="stat-number" id="totalBookingsCount">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="featured-section">
+                        <h3>Your Recent Visits</h3>
+                        <p class="section-desc">Places you've visited or saved recently.</p>
+                        <div class="destination-grid" id="recentVisitsContainer">
+                            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-light);">
+                                <i class="fas fa-map-marker-alt" style="font-size: 48px; margin-bottom: 15px; opacity: 0.5;"></i>
+                                <p>No recent visits yet. Start exploring and saving places!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Map Section -->
+                <section id="mapSection" class="content-section">
+                    <h2>Explore with Maps</h2>
+                    <div class="map-container">
+                        <div id="map"></div>
+                        <div class="map-controls">
+                            <button id="toggleOffline" class="control-btn">
+                                <i class="fas fa-download"></i> Offline Mode
+                            </button>
+                            <button id="currentLocation" class="control-btn">
+                                <i class="fas fa-location-arrow"></i> My Location
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hotels Section -->
+                <section id="hotelsSection" class="content-section">
+                    <h2>Hotels & Accommodations</h2>
+                    <p class="section-desc">Discover hotels near your location.</p>
+                    <div class="filter-section">
+                        <input type="text" id="hotelSearchInput" placeholder="Search hotels...">
+                        <select id="hotelSortSelect">
+                            <option value="distance">Sort by: Distance</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Rating: High to Low</option>
+                        </select>
+                    </div>
+                    <div class="hotels-grid" id="hotelsGridContainer">
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-light);">
+                            <i class="fas fa-spinner fa-spin" style="font-size: 40px; margin-bottom: 15px; color: var(--primary-color);"></i>
+                            <p>Loading hotels near you...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Attractions Section -->
+                <section id="attractionsSection" class="content-section">
+                    <h2>Tourist Attractions & Nearby Places</h2>
+                    <p class="section-desc">Discover attractions and places of interest near your location.</p>
+                    <div class="attractions-grid" id="attractionsGridContainer">
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-light);">
+                            <i class="fas fa-spinner fa-spin" style="font-size: 40px; margin-bottom: 15px; color: var(--primary-color);"></i>
+                            <p>Loading attractions near you...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- My Bookings Section -->
+                <section id="bookingsSection" class="content-section">
+                    <h2><i class="fas fa-ticket"></i> My Bookings</h2>
+                    <p class="section-desc">View and manage your booking history.</p>
+                    
+                    <div class="bookings-container">
+                        <div class="bookings-list" id="bookingsListContainer">
+                            <div style="text-align: center; padding: 60px 20px; color: var(--text-light);">
+                                <i class="fas fa-ticket-alt" style="font-size: 50px; margin-bottom: 15px; opacity: 0.5;"></i>
+                                <p>No bookings yet. Start booking hotels, restaurants, and attractions!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profileSection" class="content-section">
+                    <h2>My Profile</h2>
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <img src="https://via.placeholder.com/120" alt="Profile">
+                            <div class="profile-info">
+                                <h3 id="profileName">User Name</h3>
+                                <p id="profileEmail">user@email.com</p>
+                                <button class="btn-primary">Edit Profile</button>
+                            </div>
+                        </div>
+
+                        <div class="profile-details">
+                            <div class="detail-group">
+                                <h4>Personal Information</h4>
+                                <p><strong>Phone:</strong> <span id="profilePhone">+1234567890</span></p>
+                                <p><strong>Country:</strong> <span id="profileCountry">India</span></p>
+                                <p><strong>Member Since:</strong> <span id="profileJoinDate">January 2024</span></p>
+                            </div>
+
+                            <div class="detail-group">
+                                <h4>Travel Preferences</h4>
+                                <div class="preferences-list">
+                                    <span class="preference-tag">Adventure</span>
+                                    <span class="preference-tag">Culture</span>
+                                    <span class="preference-tag">Nature</span>
+                                </div>
+                            </div>
+
+                            <div class="detail-group">
+                                <h4>Account Settings</h4>
+                                <a href="#">Change Password</a>
+                                <a href="#">Privacy Settings</a>
+                                <a href="#">Notification Preferences</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Budget Tracker Section -->
+                <section id="budgetSection" class="content-section">
+                    <h2><i class="fas fa-wallet"></i> Budget Tracker</h2>
+                    <p class="section-desc">Track your travel expenses and manage your budget efficiently.</p>
+                    
+                    <div class="budget-container">
+                        <div class="budget-overview">
+                            <div class="budget-card">
+                                <h3>Total Budget</h3>
+                                <p class="budget-amount" id="totalBudget">$5,000</p>
+                                <input type="number" id="budgetInput" placeholder="Set Budget ($)" style="margin-top: 10px; padding: 8px; width: 100%; border: 1px solid var(--border-color); border-radius: 5px;">
+                            </div>
+                            <div class="budget-card">
+                                <h3>Spent</h3>
+                                <p class="budget-amount spent" id="totalSpent">$0</p>
+                            </div>
+                            <div class="budget-card">
+                                <h3>Remaining</h3>
+                                <p class="budget-amount remaining" id="remainingBudget">$5,000</p>
+                            </div>
+                        </div>
+
+                        <div class="budget-form">
+                            <h3>Add Expense</h3>
+                            <form id="expenseForm">
+                                <div class="form-row">
+                                    <input type="text" placeholder="Expense Description" required>
+                                    <input type="number" placeholder="Amount ($)" step="0.01" required>
+                                    <select required>
+                                        <option value="">Select Category</option>
+                                        <option>Accommodation</option>
+                                        <option>Food</option>
+                                        <option>Transport</option>
+                                        <option>Activities</option>
+                                        <option>Shopping</option>
+                                        <option>Other</option>
+                                    </select>
+                                    <button type="submit" class="btn-primary">Add Expense</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="expenses-list">
+                            <h3>Recent Expenses</h3>
+                            <table class="expenses-table">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="expensesTableBody">
+                                    <!-- Dynamic content -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Trip Planner Section -->
+                <section id="plannerSection" class="content-section">
+                    <h2><i class="fas fa-map-pin"></i> AI Trip Planner - Find Nearby Places</h2>
+                    <p class="section-desc">Discover hotels, restaurants, attractions, and activities based on your location.</p>
+                    
+                    <!-- Location Status Bar -->
+                    <div class="location-status-bar">
+                        <div class="status-indicator" id="locationStatus">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <span>Getting your location...</span>
+                        </div>
+                        <button id="refreshLocation" class="btn-primary" style="display: none;">
+                            <i class="fas fa-redo-alt"></i> Refresh Location
+                        </button>
+                    </div>
+
+                    <!-- Map Container -->
+                    <div id="plannerMap" style="height: 400px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);"></div>
+
+                    <!-- Hotels Section -->
+                    <div class="trip-section">
+                        <h3><i class="fas fa-hotel"></i> Hotels & Stays</h3>
+                        <div id="hotelsContainer" class="trip-grid">
+                            <div class="loading-spinner">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading hotels...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Restaurants Section -->
+                    <div class="trip-section">
+                        <h3><i class="fas fa-utensils"></i> Restaurants & Dining</h3>
+                        <div id="restaurantsContainer" class="trip-grid">
+                            <div class="loading-spinner">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading restaurants...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attractions Section -->
+                    <div class="trip-section">
+                        <h3><i class="fas fa-landmark"></i> Attractions & Museums</h3>
+                        <div id="attractionsContainer" class="trip-grid">
+                            <div class="loading-spinner">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading attractions...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activities Section -->
+                    <div class="trip-section">
+                        <h3><i class="fas fa-tree"></i> Activities & Recreation</h3>
+                        <div id="activitiesContainer" class="trip-grid">
+                            <div class="loading-spinner">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading activities...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Safety Alerts Section -->
+                <section id="safetySection" class="content-section">
+                    <h2><i class="fas fa-shield-alt"></i> Safety Alerts</h2>
+                    <p class="section-desc">Real-time weather conditions and traffic information for your location.</p>
+                    
+                    <!-- Location Status -->
+                    <div class="location-status-bar" style="margin-bottom: 30px;">
+                        <div class="status-indicator" id="safetyLocationStatus">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <span>Getting your location...</span>
+                        </div>
+                        <button id="refreshSafetyLocation" class="btn-primary">
+                            <i class="fas fa-redo-alt"></i> Refresh
+                        </button>
+                    </div>
+
+                    <div class="safety-container">
+                        <!-- Weather Section -->
+                        <div class="weather-section" style="background: white; padding: 25px; border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 30px;">
+                            <h3 style="color: var(--primary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-cloud-sun"></i> Current Weather
+                            </h3>
+                            <div id="weatherContainer">
+                                <div style="text-align: center; padding: 40px; color: var(--text-light);">
+                                    <i class="fas fa-spinner fa-spin" style="font-size: 40px; margin-bottom: 15px; color: var(--primary-color);"></i>
+                                    <p>Loading weather data...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Traffic Section -->
+                        <div class="traffic-section" style="background: white; padding: 25px; border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 30px;">
+                            <h3 style="color: var(--primary-color); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-traffic-light"></i> Traffic Conditions
+                            </h3>
+                            <div id="trafficContainer">
+                                <div style="text-align: center; padding: 40px; color: var(--text-light);">
+                                    <i class="fas fa-spinner fa-spin" style="font-size: 40px; margin-bottom: 15px; color: var(--primary-color);"></i>
+                                    <p>Loading traffic data...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Safety Alerts List -->
+                        <div class="alerts-list" id="safetyAlertsList">
+                            <!-- Dynamic alerts will be inserted here -->
+                        </div>
+
+                        <!-- Safety Tips -->
+                        <div class="safety-tips">
+                            <h3>Safety Tips</h3>
+                            <ul class="tips-list">
+                                <li><i class="fas fa-check-circle"></i> Always keep travel documents and insurance handy</li>
+                                <li><i class="fas fa-check-circle"></i> Share your itinerary with friends and family</li>
+                                <li><i class="fas fa-check-circle"></i> Use registered taxis and avoid traveling alone at night</li>
+                                <li><i class="fas fa-check-circle"></i> Keep emergency contacts saved in your phone</li>
+                                <li><i class="fas fa-check-circle"></i> Stay hydrated and follow local health guidelines</li>
+                                <li><i class="fas fa-check-circle"></i> Register with your embassy if traveling abroad</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Translator Section -->
+                <section id="translatorSection" class="content-section">
+                    <h2><i class="fas fa-language"></i> Translator</h2>
+                    <p class="section-desc">Translate text to communicate in local languages.</p>
+                    
+                    <div class="translator-container">
+                        <div class="translator-form">
+                            <div class="translator-inputs">
+                                <div class="input-group">
+                                    <label>From Language</label>
+                                    <select id="fromLang">
+                                        <option value="auto">Auto-detect</option>
+                                        <option value="en" selected>English</option>
+                                        <option value="es">Spanish (Español)</option>
+                                        <option value="fr">French (Français)</option>
+                                        <option value="de">German (Deutsch)</option>
+                                        <option value="it">Italian (Italiano)</option>
+                                        <option value="pt">Portuguese (Português)</option>
+                                        <option value="ru">Russian (Русский)</option>
+                                        <option value="ja">Japanese (日本語)</option>
+                                        <option value="ko">Korean (한국어)</option>
+                                        <option value="zh">Chinese (中文)</option>
+                                        <option value="hi">Hindi (हिन्दी)</option>
+                                        <option value="ar">Arabic (العربية)</option>
+                                        <option value="tr">Turkish (Türkçe)</option>
+                                        <option value="pl">Polish (Polski)</option>
+                                        <option value="nl">Dutch (Nederlands)</option>
+                                        <option value="sv">Swedish (Svenska)</option>
+                                        <option value="da">Danish (Dansk)</option>
+                                        <option value="no">Norwegian (Norsk)</option>
+                                        <option value="fi">Finnish (Suomi)</option>
+                                        <option value="el">Greek (Ελληνικά)</option>
+                                        <option value="cs">Czech (Čeština)</option>
+                                        <option value="hu">Hungarian (Magyar)</option>
+                                        <option value="ro">Romanian (Română)</option>
+                                        <option value="bg">Bulgarian (Български)</option>
+                                        <option value="hr">Croatian (Hrvatski)</option>
+                                        <option value="sk">Slovak (Slovenčina)</option>
+                                        <option value="sl">Slovenian (Slovenščina)</option>
+                                        <option value="et">Estonian (Eesti)</option>
+                                        <option value="lv">Latvian (Latviešu)</option>
+                                        <option value="lt">Lithuanian (Lietuvių)</option>
+                                        <option value="th">Thai (ไทย)</option>
+                                        <option value="vi">Vietnamese (Tiếng Việt)</option>
+                                        <option value="id">Indonesian (Bahasa Indonesia)</option>
+                                        <option value="ms">Malay (Bahasa Melayu)</option>
+                                        <option value="tl">Filipino (Tagalog)</option>
+                                        <option value="he">Hebrew (עברית)</option>
+                                        <option value="fa">Persian (فارسی)</option>
+                                        <option value="ur">Urdu (اردو)</option>
+                                        <option value="bn">Bengali (বাংলা)</option>
+                                        <option value="ta">Tamil (தமிழ்)</option>
+                                        <option value="te">Telugu (తెలుగు)</option>
+                                        <option value="mr">Marathi (मराठी)</option>
+                                        <option value="gu">Gujarati (ગુજરાતી)</option>
+                                        <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                                        <option value="ml">Malayalam (മലയാളം)</option>
+                                        <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                                        <option value="sw">Swahili (Kiswahili)</option>
+                                        <option value="af">Afrikaans</option>
+                                        <option value="sq">Albanian (Shqip)</option>
+                                        <option value="az">Azerbaijani (Azərbaycan)</option>
+                                        <option value="eu">Basque (Euskara)</option>
+                                        <option value="be">Belarusian (Беларуская)</option>
+                                        <option value="ca">Catalan (Català)</option>
+                                        <option value="cy">Welsh (Cymraeg)</option>
+                                        <option value="ga">Irish (Gaeilge)</option>
+                                        <option value="is">Icelandic (Íslenska)</option>
+                                        <option value="mk">Macedonian (Македонски)</option>
+                                        <option value="mt">Maltese (Malti)</option>
+                                        <option value="sr">Serbian (Српски)</option>
+                                        <option value="uk">Ukrainian (Українська)</option>
+                                    </select>
+                                </div>
+                                <button class="swap-btn" title="Swap languages"><i class="fas fa-exchange-alt"></i></button>
+                                <div class="input-group">
+                                    <label>To Language</label>
+                                    <select id="toLang">
+                                        <option value="en">English</option>
+                                        <option value="es">Spanish (Español)</option>
+                                        <option value="fr">French (Français)</option>
+                                        <option value="de">German (Deutsch)</option>
+                                        <option value="it">Italian (Italiano)</option>
+                                        <option value="pt">Portuguese (Português)</option>
+                                        <option value="ru">Russian (Русский)</option>
+                                        <option value="ja">Japanese (日本語)</option>
+                                        <option value="ko">Korean (한국어)</option>
+                                        <option value="zh">Chinese (中文)</option>
+                                        <option value="hi" selected>Hindi (हिन्दी)</option>
+                                        <option value="ar">Arabic (العربية)</option>
+                                        <option value="tr">Turkish (Türkçe)</option>
+                                        <option value="pl">Polish (Polski)</option>
+                                        <option value="nl">Dutch (Nederlands)</option>
+                                        <option value="sv">Swedish (Svenska)</option>
+                                        <option value="da">Danish (Dansk)</option>
+                                        <option value="no">Norwegian (Norsk)</option>
+                                        <option value="fi">Finnish (Suomi)</option>
+                                        <option value="el">Greek (Ελληνικά)</option>
+                                        <option value="cs">Czech (Čeština)</option>
+                                        <option value="hu">Hungarian (Magyar)</option>
+                                        <option value="ro">Romanian (Română)</option>
+                                        <option value="bg">Bulgarian (Български)</option>
+                                        <option value="hr">Croatian (Hrvatski)</option>
+                                        <option value="sk">Slovak (Slovenčina)</option>
+                                        <option value="sl">Slovenian (Slovenščina)</option>
+                                        <option value="et">Estonian (Eesti)</option>
+                                        <option value="lv">Latvian (Latviešu)</option>
+                                        <option value="lt">Lithuanian (Lietuvių)</option>
+                                        <option value="th">Thai (ไทย)</option>
+                                        <option value="vi">Vietnamese (Tiếng Việt)</option>
+                                        <option value="id">Indonesian (Bahasa Indonesia)</option>
+                                        <option value="ms">Malay (Bahasa Melayu)</option>
+                                        <option value="tl">Filipino (Tagalog)</option>
+                                        <option value="he">Hebrew (עברית)</option>
+                                        <option value="fa">Persian (فارسی)</option>
+                                        <option value="ur">Urdu (اردو)</option>
+                                        <option value="bn">Bengali (বাংলা)</option>
+                                        <option value="ta">Tamil (தமிழ்)</option>
+                                        <option value="te">Telugu (తెలుగు)</option>
+                                        <option value="mr">Marathi (मराठी)</option>
+                                        <option value="gu">Gujarati (ગુજરાતી)</option>
+                                        <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                                        <option value="ml">Malayalam (മലയാളം)</option>
+                                        <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                                        <option value="sw">Swahili (Kiswahili)</option>
+                                        <option value="af">Afrikaans</option>
+                                        <option value="sq">Albanian (Shqip)</option>
+                                        <option value="az">Azerbaijani (Azərbaycan)</option>
+                                        <option value="eu">Basque (Euskara)</option>
+                                        <option value="be">Belarusian (Беларуская)</option>
+                                        <option value="ca">Catalan (Català)</option>
+                                        <option value="cy">Welsh (Cymraeg)</option>
+                                        <option value="ga">Irish (Gaeilge)</option>
+                                        <option value="is">Icelandic (Íslenska)</option>
+                                        <option value="mk">Macedonian (Македонски)</option>
+                                        <option value="mt">Maltese (Malti)</option>
+                                        <option value="sr">Serbian (Српски)</option>
+                                        <option value="uk">Ukrainian (Українська)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="translator-text">
+                                <div class="text-input">
+                                    <textarea id="textToTranslate" placeholder="Enter text to translate..." rows="4"></textarea>
+                                </div>
+                                <button class="btn-primary" id="translateBtn"><i class="fas fa-exchange-alt"></i> Translate</button>
+                                <div class="text-output">
+                                    <div id="translatedText" class="translated-output">Translation will appear here...</div>
+                                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                                        <button class="copy-btn" id="copyBtn" title="Copy translation"><i class="fas fa-copy"></i> Copy</button>
+                                        <button class="copy-btn" id="speakBtn" title="Listen to translation" style="background: var(--success-color);"><i class="fas fa-volume-up"></i> Listen</button>
+                                        <button class="copy-btn" id="speakSourceBtn" title="Listen to original text" style="background: var(--primary-color);"><i class="fas fa-volume-down"></i> Listen Original</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="common-phrases">
+                            <h3>Common Travel Phrases</h3>
+                            <div class="phrases-grid">
+                                <div class="phrase-card">
+                                    <p class="phrase-en">Hello</p>
+                                    <p class="phrase-local">नमस्ते (Namaste)</p>
+                                </div>
+                                <div class="phrase-card">
+                                    <p class="phrase-en">Thank You</p>
+                                    <p class="phrase-local">धन्यवाद (Dhanyavaad)</p>
+                                </div>
+                                <div class="phrase-card">
+                                    <p class="phrase-en">Where is...?</p>
+                                    <p class="phrase-local">...कहाँ है? (...kahaan hai?)</p>
+                                </div>
+                                <div class="phrase-card">
+                                    <p class="phrase-en">How much does it cost?</p>
+                                    <p class="phrase-local">यह कितना खर्च करता है? (Yah kitna kharach karta hai?)</p>
+                                </div>
+                                <div class="phrase-card">
+                                    <p class="phrase-en">Can you help me?</p>
+                                    <p class="phrase-local">क्या आप मेरी मदद कर सकते हैं? (Kya aap meri madad kar sakte hain?)</p>
+                                </div>
+                                <div class="phrase-card">
+                                    <p class="phrase-en">I need a doctor</p>
+                                    <p class="phrase-local">मुझे डॉक्टर की जरूरत है। (Mujhe doctor ki zarorat hai.)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatbotModal" class="chatbot-modal">
+        <div class="chatbot-container">
+                <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fas fa-robot"></i>
+                    <h3>Sanchari</h3>
+                    <p>Your AI Travel Assistant</p>
+                </div>
+                <button class="close-btn" id="closeChatbot">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <p>Hello! I'm Sanchari, your AI travel assistant. I can help you find information about nearby places, hotels, restaurants, and attractions! 🌍<br><br>Try asking:<br>• "Show me nearby hotels"<br>• "Find restaurants near me"<br>• "What attractions are nearby?"<br>• "Show my saved places"</p>
+                </div>
+            </div>
+
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Ask me anything about travel...">
+                <button id="sendChatBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
